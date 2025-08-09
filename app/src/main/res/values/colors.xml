@@ -8,6 +8,10 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="primaryColor">#673AB7</color>       <color name="primaryColor_light">#9A67EA</color>
+    <color name="primaryColor">#673AB7</color>
+    <color name="primaryColor_light">#9A67EA</color>
     <color name="primaryColor_dark">#320B8A</color>
-    <color name="secondaryColor">#FFC107</color>      <color name="textColor">#212121</color>        <color name="textColor_light">#757575</color>  </resources>
+    <color name="secondaryColor">#FFC107</color>
+    <color name="textColor">#212121</color>
+    <color name="textColor_light">#757575</color>
+</resources>

@@ -3,7 +3,7 @@ package com.diceroller.tipcalculator
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
-import android.widget.RadioGroup
+import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -12,21 +12,37 @@ import java.util.Locale
 class MainActivity : AppCompatActivity() {
 
     private lateinit var billAmountEditText: EditText
-    private lateinit var tipOptionsRadioGroup: RadioGroup
+    private lateinit var tipSeekBar: SeekBar
+    private lateinit var tipPercentageValue: TextView
     private lateinit var calculateButton: Button
-    private lateinit var tipAmountTextView: TextView
-    private lateinit var totalAmountTextView: TextView
+    private lateinit var tipAmountEditText: EditText
+    private lateinit var totalAmountEditText: EditText
 
+    @Suppress("SetTextI18n")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
         billAmountEditText = findViewById(R.id.billAmountEditText)
-        tipOptionsRadioGroup = findViewById(R.id.tipOptionsRadioGroup)
+        tipSeekBar = findViewById(R.id.tipSeekBar)
+        tipPercentageValue = findViewById(R.id.tipPercentageValue)
         calculateButton = findViewById(R.id.calculateButton)
-        tipAmountTextView = findViewById(R.id.tipAmountTextView)
-        totalAmountTextView = findViewById(R.id.totalAmountTextView)
+        tipAmountEditText = findViewById(R.id.tipAmountEditText)
+        totalAmountEditText = findViewById(R.id.totalAmountEditText)
 
+        // Set initial tip percentage text
+        tipPercentageValue.text = "${tipSeekBar.progress}%"
+
+        // Update tip percentage as the user moves the slider
+        tipSeekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                tipPercentageValue.text = "$progress%"
+            }
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+        })
+
+        // On button click, calculate the tip
         calculateButton.setOnClickListener {
             calculateTip()
         }
@@ -46,20 +62,14 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        val tipPercentage = when (tipOptionsRadioGroup.checkedRadioButtonId) {
-            R.id.radio10Percent -> 0.10
-            R.id.radio15Percent -> 0.15
-            R.id.radio20Percent -> 0.20
-            else -> 0.15
-        }
-
+        val tipPercentage = tipSeekBar.progress / 100.0
         val tipAmount = billAmount * tipPercentage
         val totalAmount = billAmount + tipAmount
 
-        val formattedTip = String.format(Locale.US, "Tip Amount: $%.2f", tipAmount)
-        val formattedTotal = String.format(Locale.US, "Total Amount: $%.2f", totalAmount)
+        val formattedTip = String.format(Locale.US, "%.2f", tipAmount)
+        val formattedTotal = String.format(Locale.US, "%.2f", totalAmount)
 
-        tipAmountTextView.text = formattedTip
-        totalAmountTextView.text = formattedTotal
+        tipAmountEditText.setText(formattedTip)
+        totalAmountEditText.setText(formattedTotal)
     }
 }
